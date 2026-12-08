@@ -35,10 +35,10 @@ QS('termarea3x')['height'] = 'calc(100vh - ' + (74 + xh) + 'px)';
 ### Вариант 1. Через Web UI сервера
 
 1. Раздел «Мои серверы» → «Плагины» → загрузка плагина по URL.
-2. Указать URL файла `config.json` этого репозитория:
+2. Указать URL файла `config.json`:
 
    ```
-   https://raw.githubusercontent.com/Sokol549/meshcentral-termfit/master/config.json
+   https://raw.githubusercontent.com/Sokol549/meshcentral-termfit/main/config.json
    ```
 
 3. В списке плагинов нажать «Установить», затем «Включить».
@@ -120,6 +120,9 @@ MeshCentral скачает zip-архив из репозитория и сам 
 | `tests/test-modern-ui.js` | Modern UI (`style-bootstrap.css`) |
 | `tests/test-modes.js` | обычный / фокус / без футера / fullscreen и их комбинации |
 | `tests/test-resize.js` | изменение размера окна и возврат к исходной высоте |
+| `tests/test-buttons.js` | кнопки переживают перезапись `#terminalCustomUiButtons` |
+| `tests/test-dialog.js` | диалог настроек в обоих UI, сохранение значений |
+| `tests/test-install.js` | установка через Web UI: `config.json` по URL, скачивание zip, распаковка, загрузка модуля |
 
 ```bash
 export MESHCENTRAL_DIR=/path/to/meshcentral
@@ -130,6 +133,9 @@ node tests/build-page.js && node tests/test-layout.js
 node tests/test-modern-ui.js
 node tests/test-modes.js
 node tests/test-resize.js
+node tests/test-buttons.js
+node tests/test-dialog.js
+node tests/test-install.js      # требует доступа в интернет
 ```
 
 ## Структура
