@@ -75,6 +75,52 @@ MeshCentral скачает zip-архив из репозитория и сам 
 > Для Docker-установки каталог `meshcentral-data` обычно вынесен в volume —
 > кладите файлы в него, а не внутрь контейнера.
 
+## Если при установке по URL ошибка
+
+```
+Error getting plugin config. Check that you have valid JSON.
+```
+
+Эта ошибка означает не «нет сети», а «сервер получил ответ, но он
+не начинается с `{`». MeshCentral читает конфиг так:
+
+```js
+if (configStr[0] == '{') { ... } else { reject("... valid JSON."); }
+```
+
+Частые причины:
+
+| Причина | Как отличить |
+|---|---|
+| Указан адрес страницы GitHub (`github.com/.../blob/main/config.json`) | приходит HTML, `Content-Type: text/html` |
+| Указан `github.com/.../raw/...` | GitHub отвечает редиректом, тело пустое |
+| Провайдер или прокси подменяет ответ заглушкой | HTML/текст вместо JSON |
+
+Правильный адрес — только `raw.githubusercontent.com`:
+
+```
+https://raw.githubusercontent.com/Sokol549/meshcentral-termfit/main/config.json
+```
+
+Проверить, что именно приходит по URL **с самого сервера**:
+
+```bash
+# на сервере MeshCentral
+node check-plugin-url.js
+node check-plugin-url.js "https://ваш-адрес/config.json"
+```
+
+```bash
+# внутри Docker
+docker cp tools/check-plugin-url.js <контейнер>:/tmp/
+docker exec -it <контейнер> node /tmp/check-plugin-url.js
+```
+
+Скрипт печатает HTTP-статус, `Content-Type`, размер и первые байты ответа —
+сразу видно, JSON это, HTML или пустота.
+
+Если сеть на сервере закрыта, используйте вариант 2 (копирование файлов).
+
 ## Использование
 
 На вкладке «Терминал» появляются две кнопки:
