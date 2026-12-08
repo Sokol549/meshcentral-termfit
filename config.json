@@ -1,0 +1,30 @@
+{
+  "name": "Terminal Fit",
+  "shortName": "mctermfit",
+  "shortDescription": "Терминал не уезжает за границы окна",
+  "description": "Подгоняет область терминала MeshCentral под реальный размер окна браузера: высота считается по замерам DOM, а не по жёстко зашитым константам. Даёт фокус-режим, скрытие нижней панели, компактный заголовок и настройку шрифта терминала.",
+  "version": "1.0.0",
+  "author": "Sokol549",
+  "license": "MIT",
+  "meshCentralCompat": ">=1.1.0",
+  "hasAdminPanel": false,
+  "homepage": "https://github.com/Sokol549/meshcentral-termfit",
+  "configUrl": "https://raw.githubusercontent.com/Sokol549/meshcentral-termfit/main/config.json",
+  "downloadUrl": "https://github.com/Sokol549/meshcentral-termfit/archive/refs/heads/main.zip",
+  "changelogUrl": "https://raw.githubusercontent.com/Sokol549/meshcentral-termfit/main/changelog.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sokol549/meshcentral-termfit.git"
+  },
+  "defaults": {
+    "auto": true,
+    "autoCompact": true,
+    "gap": 6,
+    "hideFooter": false,
+    "focus": false,
+    "showButton": true,
+    "applyFont": true,
+    "fontSize": 13,
+    "lineHeight": 1.0
+  }
+}
